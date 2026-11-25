@@ -1,36 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component name="Home" extends="JFScreen">
   <children>
-    <Poster id="backdrop" loadDisplayMode="scaleToZoom" width="1920" height="1200" />
+    <Rectangle id="homeBackground" width="1920" height="1080" color="#101012" />
 
-    <Group id="welcome" translation="[111, 140]">
-      <Rectangle width="6" height="102" color="#A855F7" />
-      <Label translation="[24,0]" text="YOUR UNIVERSE OF ENTERTAINMENT" color="#D9B879" font="font:SmallSystemFont" />
-      <Label translation="[24,36]" text="Make tonight a movie night." color="#FFFFFF" font="font:LargeBoldSystemFont" />
+    <Group id="topBar">
+      <Rectangle width="1920" height="126" color="#09090B" />
+      <Poster
+        id="homeBrand"
+        translation="[34, 22]"
+        width="244"
+        height="81"
+        loadDisplayMode="scaleToFit"
+        uri="pkg:/images/heplflix-header.png" />
+
+      <LayoutGroup id="buttons" translation="[332, 27]" layoutDirection="horiz" itemSpacings="[18]">
+        <TextButton
+          id="searchButton"
+          iconSide="left"
+          fontSize="26"
+          padding="18"
+          icon="pkg:/images/icons/search-light.png"
+          focusIcon="pkg:/images/icons/search-light.png"
+          text="Search Heplflix"
+          height="72"
+          width="710" />
+        <Rectangle width="430" height="72" color="#00000000" />
+        <IconButton
+          id="settingsButton"
+          padding="12"
+          icon="pkg:/images/icons/settings.png"
+          height="72"
+          width="72" />
+        <IconButton
+          id="accountButton"
+          padding="12"
+          icon="pkg:/images/icons/userGroup.png"
+          height="72"
+          width="72" />
+        <Clock translation="[0, 4]" />
+      </LayoutGroup>
     </Group>
 
-    <LayoutGroup id="buttons" translation="[1300, 170]" layoutDirection="horiz" horizAlignment="left" itemSpacings="[25]">
-      <TextButton
-        id="searchButton"
-        iconSide="left"
-        fontSize="25"
-        padding="20"
-        icon="pkg:/images/icons/search-light.png"
-        focusIcon="pkg:/images/icons/search-light.png"
-        text="Search"
-        height="64"
-        width="200" />
-      <TextButton
-        id="settingsButton"
-        iconSide="left"
-        fontSize="25"
-        padding="20"
-        icon="pkg:/images/icons/settings.png"
-        focusIcon="pkg:/images/icons/settings.png"
-        text="Settings"
-        height="64"
-        width="200" />
-    </LayoutGroup>
+    <Group id="sidebar">
+      <Rectangle translation="[0, 126]" width="350" height="954" color="#171719" />
+      <LayoutGroup
+        id="sidebarItems"
+        translation="[24, 154]"
+        layoutDirection="vert"
+        itemSpacings="[8]" />
+    </Group>
 
     <HomeRows
       id="homeRows"
@@ -41,17 +59,12 @@
       numRows="2"
       rowLabelOffset="[[0,20]]" />
     <OptionsSlider id="options" />
-
-    <Animation id="toggleButtonsAnimation" duration=".7" repeat="false" easeFunction="linear">
-      <FloatFieldInterpolator id="buttonsFade" key="[0.0, .6]" keyValue="[1.00, 0.00]" fieldToInterp="buttons.opacity" />
-      <Vector2DFieldInterpolator id="buttonsMove" key="[0.1, .9]" keyValue="[[1300, 170], [1300, 100]]" fieldToInterp="buttons.translation" />
-    </Animation>
-
   </children>
   <interface>
     <field id="playlistData" type="array" />
     <field id="selectedItem" alias="homeRows.selectedItem" />
     <field id="rowFocused" alias="homeRows.itemFocused" onchange="onRowFocusedChange" />
+    <field id="libraries" alias="homeRows.libraries" onchange="onLibrariesChanged" />
     <field id="quickPlayNode" alias="homeRows.quickPlayNode" />
     <function name="refresh" />
     <function name="loadLibraries" />

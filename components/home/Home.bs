@@ -30,11 +30,13 @@ sub init()
     m.homeRows.focusBitmapBlendColor = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
 
     m.buttons = m.top.findNode("buttons")
-    m.toggleButtonsAnimation = m.top.findNode("toggleButtonsAnimation")
-    m.buttonsFade = m.top.findNode("buttonsFade")
-    m.buttonsMove = m.top.findNode("buttonsMove")
+    m.sidebarItems = m.top.findNode("sidebarItems")
+    m.sidebarButtons = []
+    m.sidebarLibraryById = {}
+    m.sidebarIndex = 0
 
     setButtonColors()
+    buildSidebar([])
 end sub
 
 sub refresh()
@@ -45,15 +47,137 @@ end sub
 sub setButtonColors()
     m.searchButton = m.top.findNode("searchButton")
     m.searchButton.textColor = ColorPalette.WHITE
-    m.searchButton.background = ColorPalette.ELEMENTBACKGROUND
+    m.searchButton.background = "#29292C"
     m.searchButton.focusTextColor = ColorPalette.WHITE
     m.searchButton.focusBackground = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
 
     m.settingsButton = m.top.findNode("settingsButton")
-    m.settingsButton.textColor = ColorPalette.WHITE
     m.settingsButton.background = ColorPalette.ELEMENTBACKGROUND
-    m.settingsButton.focusTextColor = ColorPalette.WHITE
     m.settingsButton.focusBackground = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
+
+    m.accountButton = m.top.findNode("accountButton")
+    m.accountButton.background = ColorPalette.ELEMENTBACKGROUND
+    m.accountButton.focusBackground = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
+end sub
+
+sub onLibrariesChanged()
+    buildSidebar(m.top.libraries)
+end sub
+
+sub buildSidebar(libraries as object)
+    while m.sidebarItems.getChildCount() > 0
+        m.sidebarItems.removeChildIndex(0)
+    end while
+
+    m.sidebarButtons = []
+    m.sidebarLibraryById = {}
+    m.sidebarButtons.push(createSidebarButton("sidebarHome", "Home", "pkg:/images/icons/play.png"))
+
+    if isValid(libraries)
+        libraryIndex = 0
+        for each library in libraries
+            if not isValid(library) then continue for
+            libraryName = library.name
+            if not isValidAndNotEmpty(libraryName) then continue for
+
+            buttonId = "sidebarLibrary" + libraryIndex.toStr()
+            button = createSidebarButton(buttonId, libraryName, sidebarIconForLibrary(library))
+            m.sidebarButtons.push(button)
+            m.sidebarLibraryById.AddReplace(buttonId, library)
+            libraryIndex++
+        end for
+    end if
+
+    m.sidebarButtons.push(createSidebarButton("sidebarMore", "More", "pkg:/images/icons/options.png"))
+end sub
+
+function createSidebarButton(buttonId as string, title as string, icon as string) as object
+    button = CreateObject("roSGNode", "TextButton")
+    button.id = buttonId
+    button.text = title
+    button.icon = icon
+    button.focusIcon = icon
+    button.iconSide = "left"
+    button.fontSize = 24
+    button.padding = 14
+    button.height = 66
+    button.width = 302
+    button.textColor = ColorPalette.OFFWHITE
+    button.background = ColorPalette.TRANSPARENT
+    button.focusTextColor = ColorPalette.WHITE
+    button.focusBackground = "#4A285E"
+    m.sidebarItems.appendChild(button)
+    return button
+end function
+
+function sidebarIconForLibrary(library as object) as string
+    collectionType = LCase(chainLookupReturn(library, "collectionType", ""))
+    if collectionType = "music" then return "pkg:/images/icons/musicNote.png"
+    if collectionType = "playlists" then return "pkg:/images/icons/numberList.png"
+    if collectionType = "livetv" then return "pkg:/images/icons/videoInfo.png"
+    if inArray(["movies", "tvshows", "musicvideos", "homevideos"], collectionType)
+        return "pkg:/images/icons/videoInfo.png"
+    end if
+    return "pkg:/images/icons/puzzle.png"
+end function
+
+sub focusSidebarButton(index as integer)
+    if m.sidebarButtons.count() = 0 then return
+    m.sidebarIndex = index
+    if m.sidebarIndex < 0 then m.sidebarIndex = 0
+    if m.sidebarIndex >= m.sidebarButtons.count() then m.sidebarIndex = m.sidebarButtons.count() - 1
+
+    for i = 0 to m.sidebarButtons.count() - 1
+        m.sidebarButtons[i].focus = i = m.sidebarIndex
+    end for
+
+    m.sidebarButtons[m.sidebarIndex].setFocus(true)
+    setLastFocus(m.sidebarButtons[m.sidebarIndex])
+end sub
+
+sub clearSidebarFocus()
+    for each button in m.sidebarButtons
+        button.focus = false
+    end for
+end sub
+
+sub focusTopButton(button as object)
+    m.searchButton.focus = false
+    m.settingsButton.focus = false
+    m.accountButton.focus = false
+    clearSidebarFocus()
+    button.focus = true
+    button.setFocus(true)
+    setLastFocus(button)
+end sub
+
+sub openAccountPanel()
+    panel = m.top.findNode("options")
+    panel.visible = true
+    panel.findNode("panelList").setFocus(true)
+    setLastFocus(m.accountButton)
+end sub
+
+sub selectSidebarButton()
+    if m.sidebarButtons.count() = 0 then return
+    button = m.sidebarButtons[m.sidebarIndex]
+
+    if button.id = "sidebarHome"
+        clearSidebarFocus()
+        m.homeRows.setFocus(true)
+        setLastFocus(m.homeRows)
+        return
+    end if
+
+    if button.id = "sidebarMore"
+        openAccountPanel()
+        return
+    end if
+
+    library = m.sidebarLibraryById.Lookup(button.id)
+    if isValid(library)
+        m.top.selectedItem = library
+    end if
 end sub
 
 sub loadLibraries()
@@ -67,10 +191,8 @@ sub OnScreenShown()
     scene = m.top.getScene()
     overhang = scene.findNode("overhang")
     if isValid(overhang)
-        overhang.visible = true
+        overhang.visible = false
         overhang.title = ""
-        overhang.currentUserProfileImage = UserImageURL(m.global.session.user.id)
-        overhang.currentUser = m.global.session.user.name
     end if
 
     if isValid(m.top.lastFocus)
@@ -108,7 +230,7 @@ sub OnScreenHidden()
     scene = m.top.getScene()
     overhang = scene.findNode("overhang")
     if isValid(overhang)
-        overhang.callFunc("dehighlightUser")
+        overhang.visible = true
         overhang.currentUser = ""
         overhang.title = ""
     end if
@@ -122,25 +244,7 @@ sub postFinished()
 end sub
 
 sub onRowFocusedChange()
-    if m.top.rowFocused > 0
-        if m.buttons.opacity > 0
-            toggleButtonsVisibility()
-        end if
-        return
-    end if
-
-    if m.buttons.opacity < 1
-        toggleButtonsVisibility(true)
-    end if
-end sub
-
-sub toggleButtonsVisibility(runInReverse = false as boolean)
-    m.buttonsFade.reverse = runInReverse
-    m.buttonsMove.reverse = runInReverse
-
-    if not isStringEqual(m.toggleButtonsAnimation.state, AnimationState.RUNNING)
-        m.toggleButtonsAnimation.control = AnimationControl.START
-    end if
+    ' The Heplflix chrome remains visible while browsing rows.
 end sub
 
 sub onMyListLoaded()
@@ -252,20 +356,26 @@ function onKeyEvent(key as string, press as boolean) as boolean
             if not audioMiniPlayerIsVisibleInScene() then return true
             m.searchButton.focus = false
             m.settingsButton.focus = false
+            m.accountButton.focus = false
         end if
 
         if isStringEqual(key, KeyCode.OK)
-            if m.searchButton.hasFocus()
+            if m.searchButton.focus
                 m.top.getScene().jumpTo = {
                     selectionType: "search"
                 }
                 return true
             end if
 
-            if m.settingsButton.hasFocus()
+            if m.settingsButton.focus
                 m.top.getScene().jumpTo = {
                     selectionType: "settings"
                 }
+                return true
+            end if
+
+            if m.accountButton.focus
+                openAccountPanel()
                 return true
             end if
         end if
@@ -273,42 +383,39 @@ function onKeyEvent(key as string, press as boolean) as boolean
         if isStringEqual(key, KeyCode.DOWN)
             m.searchButton.focus = false
             m.settingsButton.focus = false
+            m.accountButton.focus = false
             m.homeRows.setfocus(true)
             setLastFocus(m.homeRows)
             return true
         end if
 
         if isStringEqual(key, KeyCode.RIGHT)
-            if m.searchButton.hasFocus()
-                m.searchButton.focus = false
-                m.settingsButton.focus = true
-                m.settingsButton.setfocus(true)
-                setLastFocus(m.settingsButton)
+            if m.searchButton.focus
+                focusTopButton(m.settingsButton)
                 return true
             end if
 
-            if m.settingsButton.hasFocus()
-                m.settingsButton.focus = false
-                scene = m.top.getScene()
-                if not isValid(scene) then return false
-
-                overhang = scene.findNode("overhang")
-                if not isValid(overhang) then return false
-
-                overhang.callFunc("highlightUser")
-                overhang.setfocus(true)
-                setLastFocus(overhang)
+            if m.settingsButton.focus
+                focusTopButton(m.accountButton)
                 return true
-
             end if
+
+            if m.accountButton.focus then return true
         end if
 
         if isStringEqual(key, KeyCode.LEFT)
-            if m.settingsButton.hasFocus()
-                m.searchButton.focus = true
-                m.settingsButton.focus = false
-                m.searchButton.setfocus(true)
-                setLastFocus(m.searchButton)
+            if m.accountButton.focus
+                focusTopButton(m.settingsButton)
+                return true
+            end if
+
+            if m.settingsButton.focus
+                focusTopButton(m.searchButton)
+                return true
+            end if
+
+            if m.searchButton.focus
+                focusSidebarButton(m.sidebarIndex)
                 return true
             end if
         end if
@@ -316,9 +423,32 @@ function onKeyEvent(key as string, press as boolean) as boolean
         return false
     end if
 
-    ' If the user hit back and is not on the first item of the row,
-    ' assume they want to go to the first item of the row.
-    ' Otherwise, they are exiting the app.
+    if m.sidebarItems.isInFocusChain()
+        if isStringEqual(key, KeyCode.UP)
+            focusSidebarButton(m.sidebarIndex - 1)
+            return true
+        end if
+
+        if isStringEqual(key, KeyCode.DOWN)
+            focusSidebarButton(m.sidebarIndex + 1)
+            return true
+        end if
+
+        if isStringEqual(key, KeyCode.RIGHT)
+            clearSidebarFocus()
+            m.homeRows.setFocus(true)
+            setLastFocus(m.homeRows)
+            return true
+        end if
+
+        if isStringEqual(key, KeyCode.OK)
+            selectSidebarButton()
+            return true
+        end if
+
+        if isStringEqual(key, KeyCode.LEFT) then return true
+    end if
+
     if isStringEqual(key, KeyCode.BACK)
         rowItemFocused = chainLookupReturn(m.homeRows, "rowItemFocused", [0, 0])
         if isNumber(rowItemFocused[1])
@@ -326,6 +456,17 @@ function onKeyEvent(key as string, press as boolean) as boolean
                 m.homeRows.jumpToRowItem = [rowItemFocused[0], 0]
                 return true
             end if
+        end if
+
+        focusSidebarButton(0)
+        return true
+    end if
+
+    if isStringEqual(key, KeyCode.LEFT)
+        rowItemFocused = chainLookupReturn(m.homeRows, "rowItemFocused", [0, 0])
+        if isNumber(rowItemFocused[1]) and rowItemFocused[1] = 0
+            focusSidebarButton(0)
+            return true
         end if
     end if
 
@@ -356,14 +497,7 @@ function onKeyEvent(key as string, press as boolean) as boolean
     end if
 
     if isStringEqual(key, KeyCode.UP)
-        ' In case the user pressed up rapidly and the focused row wasn't able to update in time
-        if m.buttons.opacity < 1
-            toggleButtonsVisibility(true)
-        end if
-
-        m.searchButton.focus = true
-        m.searchButton.setfocus(true)
-        setLastFocus(m.searchButton)
+        focusTopButton(m.searchButton)
         return true
     end if
 

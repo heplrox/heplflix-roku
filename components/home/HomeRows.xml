@@ -2,6 +2,7 @@
 <component name="HomeRows" extends="RowList">
   <interface>
     <field id="selectedItem" type="node" alwaysNotify="true" />
+    <field id="libraries" type="array" />
     <field id="quickPlayNode" type="node" />
     <function name="updateHomeRows" />
     <function name="isFocusOnFavoriteRow" />

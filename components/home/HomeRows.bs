@@ -59,11 +59,11 @@ sub loadLibraries()
 end sub
 
 sub updateSize()
-    m.top.translation = [111, 300]
+    m.top.translation = [390, 154]
     itemHeight = 330
 
     'Set width of Rows to cut off at edge of Safe Zone
-    m.top.itemSize = [1703, itemHeight]
+    m.top.itemSize = [1495, itemHeight]
 
     ' spacing between rows
     m.top.itemSpacing = [0, 105]
@@ -150,6 +150,7 @@ end sub
 sub onLibrariesLoaded()
     ' save data for other functions
     m.libraryData = m.LoadLibrariesTask.content
+    m.top.libraries = m.libraryData
     m.LoadLibrariesTask.unobserveField("content")
     m.LoadLibrariesTask.content = []
 
