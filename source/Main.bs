@@ -88,6 +88,7 @@ sub Main (args as dynamic) as void
     clearOldLibraryFilters()
 
     displayWhatsNewPopup(args)
+    CheckForHeplflixUpdate()
 
     ' Handle input messages
     input = CreateObject("roInput")
@@ -109,6 +110,13 @@ sub Main (args as dynamic) as void
         if type(msg) = "roSGScreenEvent" and msg.isScreenClosed()
             print "SCREEN CLOSED"
             return
+        end if
+
+        if type(msg) = "roUrlEvent" and isValid(m.heplflixUpdateTransfer)
+            if msg.GetSourceIdentity() = m.heplflixUpdateTransfer.GetIdentity()
+                HandleHeplflixUpdateResponse(msg)
+                m.heplflixUpdateTransfer = invalid
+            end if
         end if
 
         if isNodeEvent(msg, "exit")

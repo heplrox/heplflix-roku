@@ -1,0 +1,51 @@
+sub CheckForHeplflixUpdate()
+    manifestUrl = "https://github.com/heplrox/heplflix-downloads/releases/latest/download/heplflix-updates.json"
+    transfer = CreateObject("roUrlTransfer")
+    transfer.SetUrl(manifestUrl)
+    transfer.SetCertificatesFile("common:/certs/ca-bundle.crt")
+    transfer.AddHeader("User-Agent", "Heplflix-Roku/" + CreateObject("roAppInfo").GetVersion())
+    transfer.EnableEncodings(true)
+    transfer.FollowRedirects(true)
+
+    transfer.SetMessagePort(m.port)
+    m.heplflixUpdateTransfer = transfer
+    transfer.AsyncGetToString()
+end sub
+
+sub HandleHeplflixUpdateResponse(event as object)
+    response = event.GetString()
+    if response = invalid or response = "" then return
+
+    manifest = ParseJson(response)
+    if manifest = invalid or manifest.stable = invalid or manifest.stable.roku = invalid then return
+
+    release = manifest.stable.roku
+    if release.version = invalid or not IsNewerHeplflixVersion(release.version, CreateObject("roAppInfo").GetVersion()) then return
+
+    promptedVersion = get_setting("heplflix_update_prompted", "")
+    if promptedVersion = release.version then return
+    set_setting("heplflix_update_prompted", release.version)
+
+    message = "Heplflix " + release.version + " is available."
+    if release.notes <> invalid and release.notes <> "" then message += chr(10) + chr(10) + release.notes
+    message += chr(10) + chr(10) + "Because this is a sideloaded Roku app, install the new Roku package from the Heplflix download page."
+    show_dialog(message, ["OK"])
+end sub
+
+function IsNewerHeplflixVersion(candidate as string, current as string) as boolean
+    candidateParts = candidate.Tokenize(".")
+    currentParts = current.Tokenize(".")
+    maximumParts = candidateParts.Count()
+    if currentParts.Count() > maximumParts then maximumParts = currentParts.Count()
+
+    for index = 0 to maximumParts - 1
+        candidatePart = 0
+        currentPart = 0
+        if index < candidateParts.Count() then candidatePart = Val(candidateParts[index])
+        if index < currentParts.Count() then currentPart = Val(currentParts[index])
+        if candidatePart > currentPart then return true
+        if candidatePart < currentPart then return false
+    end for
+
+    return false
+end function
