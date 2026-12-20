@@ -72,6 +72,7 @@
           width="335" />
       </LayoutGroup>
     </LayoutGroup>
+    <Rectangle translation="[0, 130]" width="1720" height="2" color="#A855F7" opacity="0.32" />
   </children>
   <interface>
     <field id="exit" type="integer" alwaysNotify="true" />

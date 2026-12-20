@@ -44,7 +44,7 @@
       <Text id="selectedItemOfficialRating" font="font:SmallestSystemFont" />
 
       <LayoutGroup id="communityRatingGroup" visible="false" layoutDirection="horiz" itemSpacings="[-5]">
-        <Poster id="star" uri="pkg:/images/sharp_star_white_18dp.png" height="28" width="28" blendColor="#00a4dcFF" />
+        <Poster id="star" uri="pkg:/images/sharp_star_white_18dp.png" height="28" width="28" blendColor="#A855F7" />
         <Text id="communityRating" font="font:SmallestSystemFont" />
       </LayoutGroup>
 

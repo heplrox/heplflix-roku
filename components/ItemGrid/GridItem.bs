@@ -38,7 +38,7 @@ sub init()
 end sub
 
 sub itemContentChanged()
-    m.backdrop.blendColor = "#00a4db" ' set default in case global var is invalid
+    m.backdrop.blendColor = "#21132E" ' Heplflix fallback before artwork loads
     localGlobal = m.global
 
     if isValid(localGlobal) and isValid(localGlobal.constants) and isValid(localGlobal.constants.poster_bg_pallet)
