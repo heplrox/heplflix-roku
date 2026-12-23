@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component name="VisualLibraryScene" extends="JFScreen">
   <children>
+    <Rectangle id="libraryBackground" width="1920" height="1080" color="#09090C" />
     <BackdropImage
       id="backdropImage"
       maskUri="pkg:/images/backgroundmask.png"
       translation="[820, 0]"
       maskSize="[1220,700]" />
+
+    <Poster
+      uri="pkg:/images/heplflix-header.png"
+      translation="[105, 12]"
+      width="240"
+      height="72"
+      loadDisplayMode="scaleToFit" />
+    <Rectangle translation="[100, 88]" width="1720" height="2" color="#674287" />
 
     <LibraryItemGrid
       id="itemGrid"
@@ -19,24 +28,24 @@
       vertFocusAnimationStyle="fixed"
       itemSpacing="[0, 60]"
       opacity="0"
-      translation="[100, 210]"
+      translation="[100, 258]"
       showRowLabel="true"
       numColumns="1"
       rowItemSpacing="[ [20, 0] ]" />
 
     <DropdownMenuRow
       id="dropdownOptionGroup"
-      translation="[100, 60]" />
+      translation="[100, 108]" />
 
     <Animation id="toggleDropdownOptionsAnimation" duration="1" repeat="false" easeFunction="linear">
       <FloatFieldInterpolator id="dropdownOptionsFade" key="[0.0, 1.0]" keyValue="[1.00, 0.00]" fieldToInterp="dropdownOptionGroup.opacity" />
-      <Vector2DFieldInterpolator id="dropdownOptionsMove" key="[0.1, .9]" keyValue="[[100, 60], [100, 0]]" fieldToInterp="dropdownOptionGroup.translation" />
-      <Vector2DFieldInterpolator id="itemGridMove" key="[0.1, .9]" keyValue="[[100, 210], [100, 60]]" fieldToInterp="itemGrid.translation" />
-      <Vector2DFieldInterpolator id="genreListMove" key="[0.1, .9]" keyValue="[[100, 210], [100, 60]]" fieldToInterp="genrelist.translation" />
+      <Vector2DFieldInterpolator id="dropdownOptionsMove" key="[0.1, .9]" keyValue="[[100, 108], [100, 94]]" fieldToInterp="dropdownOptionGroup.translation" />
+      <Vector2DFieldInterpolator id="itemGridMove" key="[0.1, .9]" keyValue="[[100, 258], [100, 108]]" fieldToInterp="itemGrid.translation" />
+      <Vector2DFieldInterpolator id="genreListMove" key="[0.1, .9]" keyValue="[[100, 258], [100, 108]]" fieldToInterp="genrelist.translation" />
     </Animation>
 
-    <Text id="selectedItemName" visible="false" translation="[120, 40]" wrap="true" font="font:LargeBoldSystemFont" width="850" height="196" horizAlign="left" vertAlign="center" />
-    <Poster id="itemLogo" visible="false" translation="[120, 40]" loadDisplayMode="scaleToFit" width="384" height="196" />
+    <Text id="selectedItemName" visible="false" translation="[120, 100]" wrap="true" font="font:LargeBoldSystemFont" width="850" height="136" horizAlign="left" vertAlign="center" />
+    <Poster id="itemLogo" visible="false" translation="[120, 100]" loadDisplayMode="scaleToFit" width="384" height="136" />
 
     <LayoutGroup layoutDirection="horiz" translation="[120, 260]" itemSpacings="[30]" id="infoGroup">
       <Text id="selectedItemProductionYear" font="font:SmallestSystemFont" />

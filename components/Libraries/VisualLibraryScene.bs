@@ -444,15 +444,15 @@ sub loadInitialItems()
         m.itemLogo.visible = false
 
         if m.dropdownOptionGroup.opacity < 1
-            m.itemGrid.translation = "[100, 60]"
+            m.itemGrid.translation = "[100, 108]"
         else
-            m.itemGrid.translation = "[100, 210]"
+            m.itemGrid.translation = "[100, 258]"
         end if
 
-        m.dropdownOptionsMove.keyValue = "[[100, 60], [100, 0]]"
-        m.itemGridMove.keyValue = "[[100, 210], [100, 60]]"
+        m.dropdownOptionsMove.keyValue = "[[100, 108], [100, 94]]"
+        m.itemGridMove.keyValue = "[[100, 258], [100, 108]]"
         m.emptyText.translation = "[0, 540]"
-        m.dropdownOptionGroup.translation = "[100, 60]"
+        m.dropdownOptionGroup.translation = "[100, 108]"
         m.itemGrid.numRows = "3"
         m.selectedItemOverview.visible = false
         m.selectedItemName.visible = false
@@ -464,15 +464,15 @@ sub loadInitialItems()
         m.itemLogo.visible = false
 
         if m.dropdownOptionGroup.opacity < 1
-            m.itemGrid.translation = "[100, 60]"
+            m.itemGrid.translation = "[100, 108]"
         else
-            m.itemGrid.translation = "[100, 210]"
+            m.itemGrid.translation = "[100, 258]"
         end if
 
-        m.dropdownOptionsMove.keyValue = "[[100, 60], [100, 0]]"
-        m.itemGridMove.keyValue = "[[100, 210], [100, 60]]"
+        m.dropdownOptionsMove.keyValue = "[[100, 108], [100, 94]]"
+        m.itemGridMove.keyValue = "[[100, 258], [100, 108]]"
         m.emptyText.translation = "[0, 540]"
-        m.dropdownOptionGroup.translation = "[100, 60]"
+        m.dropdownOptionGroup.translation = "[100, 108]"
         m.itemGrid.numRows = "3"
         m.selectedItemOverview.visible = false
         m.selectedItemName.visible = false
@@ -484,15 +484,15 @@ sub loadInitialItems()
         m.itemLogo.visible = false
 
         if m.dropdownOptionGroup.opacity < 1
-            m.itemGrid.translation = "[100, 60]"
+            m.itemGrid.translation = "[100, 108]"
         else
-            m.itemGrid.translation = "[100, 210]"
+            m.itemGrid.translation = "[100, 258]"
         end if
 
-        m.dropdownOptionsMove.keyValue = "[[100, 60], [100, 0]]"
-        m.itemGridMove.keyValue = "[[100, 210], [100, 60]]"
+        m.dropdownOptionsMove.keyValue = "[[100, 108], [100, 94]]"
+        m.itemGridMove.keyValue = "[[100, 258], [100, 108]]"
         m.emptyText.translation = "[0, 540]"
-        m.dropdownOptionGroup.translation = "[100, 60]"
+        m.dropdownOptionGroup.translation = "[100, 108]"
         m.itemGrid.numRows = "3"
         m.selectedItemOverview.visible = false
         m.selectedItemName.visible = false
@@ -1605,7 +1605,7 @@ sub createItemGrid(itemGridID = "itemGrid" as string)
         m.itemGrid.itemComponentName = "GridItemSmall"
     end if
 
-    m.top.insertChild(m.itemGrid, 1)
+    m.top.insertChild(m.itemGrid, 4)
 
     m.itemGridMove.fieldToInterp = `${m.itemGrid.id}.translation`
 end sub

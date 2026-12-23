@@ -38,28 +38,15 @@ sub init()
     end if
 
     m.sortButton = m.top.findNode("sortButton")
-    m.sortButton.textColor = ColorPalette.DARKGREY
-    m.sortButton.focusTextColor = ColorPalette.WHITE
-    m.sortButton.background = ColorPalette.WHITE
-    m.sortButton.focusBackground = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
-
     m.sortOrderButton = m.top.findNode("sortOrderButton")
-    m.sortOrderButton.textColor = ColorPalette.DARKGREY
-    m.sortOrderButton.focusTextColor = ColorPalette.WHITE
-    m.sortOrderButton.background = ColorPalette.WHITE
-    m.sortOrderButton.focusBackground = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
-
     m.filterButton = m.top.findNode("filterButton")
-    m.filterButton.textColor = ColorPalette.DARKGREY
-    m.filterButton.focusTextColor = ColorPalette.WHITE
-    m.filterButton.background = ColorPalette.WHITE
-    m.filterButton.focusBackground = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
-
     m.viewButton = m.top.findNode("viewButton")
-    m.viewButton.textColor = ColorPalette.DARKGREY
-    m.viewButton.focusTextColor = ColorPalette.WHITE
-    m.viewButton.background = ColorPalette.WHITE
-    m.viewButton.focusBackground = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
+    for each button in [m.sortButton, m.sortOrderButton, m.filterButton, m.viewButton]
+        button.textColor = ColorPalette.WHITE
+        button.focusTextColor = ColorPalette.WHITE
+        button.background = &h241833FF
+        button.focusBackground = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
+    end for
 
     setSearchBackground(SearchButtonState.INACTIVE)
 end sub
