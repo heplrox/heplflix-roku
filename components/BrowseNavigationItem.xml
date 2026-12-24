@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="BrowseNavigationItem" extends="Group">
+  <children>
+    <Label id="label" translation="[22,0]" width="258" height="66" color="#F4EFF8" />
+  </children>
+  <interface>
+    <field id="itemContent" type="node" onChange="updateLabel" />
+  </interface>
+</component>

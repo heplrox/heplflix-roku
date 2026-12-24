@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component name="TextButton" extends="Group">
   <children>
+    <Poster id="focusBorder" uri="pkg:/images/white.9.png" blendColor="#C084FC" translation="[-4, -4]" visible="false" />
     <Poster id="buttonBackground" uri="pkg:/images/white.9.png" />
     <Poster id="buttonIcon" />
     <ScrollingText id="buttonText" vertAlign="center" font="font:MediumSystemFont" horizAlign="left" />

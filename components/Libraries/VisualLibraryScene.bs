@@ -1738,6 +1738,11 @@ function onKeyEvent(key as string, press as boolean) as boolean
     end if
 
     if isStringEqual(key, KeyCode.LEFT)
+        navigation = m.top.getScene().findNode("browseNavigation")
+        if navigation.visible and (m.alphaMenu.isInFocusChain() or m.librarySettings.isInFocusChain())
+            navigation.callFunc("focusNavigation", false)
+            return true
+        end if
         alphaDisplayed = m.alpha.callFunc("getDisplay")
         if not alphaDisplayed
             if not m.librarySettings.highlighted

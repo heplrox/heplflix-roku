@@ -3,6 +3,7 @@ import "pkg:/source/enums/ColorPalette.bs"
 sub init()
     m.top.iconSide = "left"
     m.buttonBackground = m.top.findNode("buttonBackground")
+    m.focusBorder = m.top.findNode("focusBorder")
     m.buttonIcon = m.top.findNode("buttonIcon")
     m.buttonText = m.top.findNode("buttonText")
 
@@ -37,6 +38,7 @@ sub onIconSideChanged()
 end sub
 
 sub onFocusChanged()
+    m.focusBorder.visible = m.top.focus
     if m.top.disabled
         m.buttonBackground.blendColor = m.top.focus ? ColorPalette.DARKGREY : ColorPalette.MIDGREY
         m.buttonText.color = m.top.focus ? ColorPalette.MIDGREY : m.top.textColor
@@ -108,12 +110,14 @@ end sub
 sub onHeightChanged()
     m.top.unobserveField("height")
     m.buttonBackground.height = m.top.height
+    m.focusBorder.height = m.top.height + 8
     setIconSize()
 end sub
 
 sub onWidthChanged()
     m.top.unobserveField("width")
     m.buttonBackground.width = m.top.width
+    m.focusBorder.width = m.top.width + 8
     setIconSize()
 end sub
 

@@ -1,0 +1,3 @@
+sub updateLabel()
+    m.top.findNode("label").text = m.top.itemContent.title
+end sub

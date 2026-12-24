@@ -188,6 +188,14 @@ sub onJumpToEvent(msg)
 
     currentView = m.global.sceneManager.callFunc("getActiveScene")
 
+    if isStringEqual(jumpToData.selectiontype, "browseLibrary")
+        selectedLibrary = jumpToData.LookupCI("selectedItem")
+        if not isValid(selectedLibrary) then return
+        m.global.sceneManager.callFunc("browseHome")
+        onLibrarySelection(selectedLibrary)
+        return
+    end if
+
     ' If current view is audio player, remove it from the scene stack so users can't press back to return to it
     if isStringEqual(currentView.subType(), "audioplayerview")
         m.global.sceneManager.callFunc("clearPreviousScene")

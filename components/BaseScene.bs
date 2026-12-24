@@ -45,6 +45,14 @@ end sub
 function onKeyEvent(key as string, press as boolean) as boolean
     if not press then return false
 
+    navigation = m.top.findNode("browseNavigation")
+    if navigation.visible and not navigation.isInFocusChain() and not isValid(m.top.dialog)
+        if key = KeyCode.LEFT or key = KeyCode.UP
+            navigation.callFunc("focusNavigation", key = KeyCode.UP)
+            return true
+        end if
+    end if
+
     if key = "back"
         confirmExit = chainLookupReturn(m.global.session, "user.settings.`global.confirmexit`", false)
         if confirmExit

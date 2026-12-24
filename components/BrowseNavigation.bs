@@ -1,0 +1,95 @@
+import "pkg:/source/enums/KeyCode.bs"
+import "pkg:/source/utils/misc.bs"
+
+sub init()
+    m.search = m.top.findNode("search")
+    m.search.background = "#29292C"
+    m.search.textColor = "#FFFFFF"
+    m.search.focusBackground = "#3A234B"
+    m.search.focusTextColor = "#FFFFFF"
+    m.search.focusIcon = "pkg:/images/icons/search-light.png"
+    m.links = m.top.findNode("links")
+    loadLinks()
+end sub
+
+sub loadLinks()
+    links = CreateObject("roSGNode", "ContentNode")
+    links.createChild("ContentNode").title = "Home"
+    m.libraryLinks = []
+    libraries = m.top.libraries
+    if isValid(libraries)
+        for each library in libraries
+            if not isValid(library) or not isValidAndNotEmpty(library.name) then continue for
+            links.createChild("ContentNode").title = library.name
+            m.libraryLinks.push(library)
+        end for
+    end if
+    m.links.content = links
+end sub
+
+sub focusNavigation(search as boolean)
+    screen = m.top.screen
+    if isValid(screen) and screen.isInFocusChain()
+        focused = screen
+        while isValid(focused.focusedChild)
+            focused = focused.focusedChild
+        end while
+        screen.lastFocus = focused
+    end if
+    m.search.focus = search
+    if search
+        m.search.setFocus(true)
+    else
+        m.links.setFocus(true)
+    end if
+end sub
+
+sub returnToScreen()
+    m.search.focus = false
+    screen = m.top.screen
+    if not isValid(screen) then return
+    if isValid(screen.lastFocus)
+        screen.lastFocus.setFocus(true)
+    else if isValid(screen.focusedChild)
+        screen.focusedChild.setFocus(true)
+    else
+        screen.setFocus(true)
+    end if
+end sub
+
+function onKeyEvent(key as string, press as boolean) as boolean
+    if not press then return false
+    if m.search.isInFocusChain()
+        if key = KeyCode.OK
+            if m.top.screen.isSubType("SearchResults")
+                returnToScreen()
+            else
+                m.top.getScene().jumpTo = { selectionType: "search" }
+            end if
+            return true
+        else if key = KeyCode.LEFT
+            focusNavigation(false)
+            return true
+        else if key = KeyCode.DOWN or key = KeyCode.BACK
+            returnToScreen()
+            return true
+        end if
+    else if m.links.isInFocusChain()
+        if key = KeyCode.OK
+            index = m.links.itemFocused
+            if index = 0
+                m.global.sceneManager.callFunc("browseHome")
+            else if index > 0 and index <= m.libraryLinks.count()
+                m.top.getScene().jumpTo = { selectionType: "browseLibrary", selectedItem: m.libraryLinks[index - 1] }
+            end if
+            return true
+        else if key = KeyCode.RIGHT or key = KeyCode.BACK
+            returnToScreen()
+            return true
+        else if key = KeyCode.UP and m.links.itemFocused = 0
+            focusNavigation(true)
+            return true
+        end if
+    end if
+    return false
+end function

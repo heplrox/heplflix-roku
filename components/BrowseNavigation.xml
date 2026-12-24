@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="BrowseNavigation" extends="Group">
+  <children>
+    <Rectangle width="1920" height="126" color="#09090B" />
+    <Poster uri="pkg:/images/heplflix-header.png" translation="[34,22]" width="244" height="81" loadDisplayMode="scaleToFit" />
+    <TextButton id="search" translation="[332,27]" width="710" height="72" padding="18" fontSize="26" text="Search Heplflix" icon="pkg:/images/icons/search-light.png" />
+    <Rectangle translation="[0,126]" width="350" height="954" color="#171719" />
+    <MarkupList id="links" translation="[24,154]" itemComponentName="BrowseNavigationItem" itemSize="[302,66]" itemSpacing="[0,8]" numRows="12" vertFocusAnimationStyle="floatingFocus" focusBitmapBlendColor="#C084FC" />
+  </children>
+  <interface>
+    <field id="libraries" type="array" onChange="loadLinks" />
+    <field id="screen" type="node" />
+    <function name="focusNavigation" />
+  </interface>
+</component>

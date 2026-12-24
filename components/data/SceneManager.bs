@@ -8,6 +8,7 @@ sub init()
     m.scene = m.top.getScene()
     m.content = m.scene.findNode("content")
     m.overhang = m.scene.findNode("overhang")
+    m.browseNavigation = m.scene.findNode("browseNavigation")
 end sub
 
 '
@@ -69,6 +70,7 @@ sub pushScene(newGroup)
                 newGroup.setFocus(true)
             end if
         end if
+        updateBrowseNavigation(newGroup)
     else
         currentGroup.focusedChild.setFocus(true)
     end if
@@ -123,6 +125,7 @@ sub popScene()
                 end if
             end if
         end if
+        updateBrowseNavigation(group)
     else
         ' Exit app if the stack is empty after removing group
         m.scene.exit = true
@@ -146,6 +149,32 @@ sub clearScenes()
         end if
     end for
     m.groups = []
+    updateBrowseNavigation(invalid)
+end sub
+
+sub updateBrowseNavigation(group)
+    browseScreens = ["visuallibraryscene", "otherlibrary", "musiclibraryview", "audiobooklibraryview", "livetvlibraryview", "searchresults", "moviedetails", "tvseriesdetails", "tvseasondetails", "playlistview", "albumview", "artistview"]
+    showNavigation = isValid(group) and inArray(browseScreens, LCase(group.subType()))
+    m.browseNavigation.visible = showNavigation
+    m.content.translation = showNavigation ? [352, 128] : [0, 0]
+    m.content.scale = showNavigation ? [0.8, 0.8] : [1, 1]
+    m.overhang.translation = m.content.translation
+    m.overhang.scale = m.content.scale
+    if not showNavigation then return
+
+    m.browseNavigation.screen = group
+    for each entry in m.groups
+        if entry.isSubType("Home")
+            m.browseNavigation.libraries = entry.libraries
+            exit for
+        end if
+    end for
+end sub
+
+sub browseHome()
+    while m.groups.count() > 1 and not m.groups.peek().isSubType("Home")
+        popScene()
+    end while
 end sub
 
 '
