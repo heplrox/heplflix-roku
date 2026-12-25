@@ -29,7 +29,10 @@ sub init()
         }
     }
 
-    whatsNewList = ParseJSON(ReadAsciiFile("pkg:/source/static/whatsNew/" + m.global.app.version.ToStr().trim() + ".json"))
+    notesPath = "pkg:/source/static/whatsNew/" + m.global.app.version.ToStr().trim() + ".json"
+    if not CreateObject("roFileSystem").Exists(notesPath) then return
+    whatsNewList = ParseJSON(ReadAsciiFile(notesPath))
+    if type(whatsNewList) <> "roArray" then return
 
     for each item in whatsNewList
         textLine = m.content.CreateChild("StdDlgMultiStyleTextItem")

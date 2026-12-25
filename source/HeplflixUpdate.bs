@@ -1,33 +1,31 @@
 sub CheckForHeplflixUpdate()
-    manifestUrl = "https://github.com/heplrox/heplflix-downloads/releases/latest/download/heplflix-updates.json"
+    releaseUrl = "https://api.github.com/repos/heplrox/heplflix-roku/releases/latest"
     transfer = CreateObject("roUrlTransfer")
-    transfer.SetUrl(manifestUrl)
+    if transfer = invalid then return
+    transfer.SetUrl(releaseUrl)
     transfer.SetCertificatesFile("common:/certs/ca-bundle.crt")
     transfer.AddHeader("User-Agent", "Heplflix-Roku/" + CreateObject("roAppInfo").GetVersion())
     transfer.EnableEncodings(true)
-    transfer.FollowRedirects(true)
 
     transfer.SetMessagePort(m.port)
     m.heplflixUpdateTransfer = transfer
-    transfer.AsyncGetToString()
+    if not transfer.AsyncGetToString() then m.heplflixUpdateTransfer = invalid
 end sub
 
 sub HandleHeplflixUpdateResponse(event as object)
-    response = event.GetString()
-    if response = invalid or response = "" then return
-
-    manifest = ParseJson(response)
-    if manifest = invalid or manifest.stable = invalid or manifest.stable.roku = invalid then return
-
-    release = manifest.stable.roku
-    if release.version = invalid or not IsNewerHeplflixVersion(release.version, CreateObject("roAppInfo").GetVersion()) then return
+    if event.GetResponseCode() <> 200 then return
+    release = ParseJson(event.GetString())
+    if release = invalid or not isString(release.tag_name) then return
+    tag = release.tag_name
+    if Left(tag, 1) <> "v" then return
+    version = Mid(tag, 2)
+    if not IsNewerHeplflixVersion(version, CreateObject("roAppInfo").GetVersion()) then return
 
     promptedVersion = get_setting("heplflix_update_prompted", "")
-    if promptedVersion = release.version then return
-    set_setting("heplflix_update_prompted", release.version)
+    if promptedVersion = version then return
+    set_setting("heplflix_update_prompted", version)
 
-    message = "Heplflix " + release.version + " is available."
-    if release.notes <> invalid and release.notes <> "" then message += chr(10) + chr(10) + release.notes
+    message = "Heplflix " + version + " is available."
     message += chr(10) + chr(10) + "Because this is a sideloaded Roku app, install the new Roku package from the Heplflix download page."
     show_dialog(message, ["OK"])
 end sub

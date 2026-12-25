@@ -1,0 +1,6 @@
+[
+  {
+    "description": "Fixed an update check that could stall the Roku Home screen. Loading circles use Heplflix purple.",
+    "author": "Heplflix"
+  }
+]
