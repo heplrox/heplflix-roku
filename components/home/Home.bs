@@ -127,12 +127,19 @@ sub focusSidebarButton(index as integer)
     if m.sidebarIndex < 0 then m.sidebarIndex = 0
     if m.sidebarIndex >= m.sidebarButtons.count() then m.sidebarIndex = m.sidebarButtons.count() - 1
 
+    m.searchButton.focus = false
+    m.settingsButton.focus = false
+    m.accountButton.focus = false
     for i = 0 to m.sidebarButtons.count() - 1
         m.sidebarButtons[i].focus = i = m.sidebarIndex
     end for
 
     m.sidebarButtons[m.sidebarIndex].setFocus(true)
     setLastFocus(m.sidebarButtons[m.sidebarIndex])
+end sub
+
+sub focusHomeSidebar()
+    focusSidebarButton(m.sidebarIndex)
 end sub
 
 sub clearSidebarFocus()
@@ -450,22 +457,15 @@ function onKeyEvent(key as string, press as boolean) as boolean
     end if
 
     if isStringEqual(key, KeyCode.BACK)
-        rowItemFocused = chainLookupReturn(m.homeRows, "rowItemFocused", [0, 0])
-        if isNumber(rowItemFocused[1])
-            if rowItemFocused[1] > 0
-                m.homeRows.jumpToRowItem = [rowItemFocused[0], 0]
-                return true
-            end if
-        end if
-
-        focusSidebarButton(0)
+        if m.sidebarItems.isInFocusChain() then return false
+        focusHomeSidebar()
         return true
     end if
 
     if isStringEqual(key, KeyCode.LEFT)
         rowItemFocused = chainLookupReturn(m.homeRows, "rowItemFocused", [0, 0])
-        if isNumber(rowItemFocused[1]) and rowItemFocused[1] = 0
-            focusSidebarButton(0)
+        if rowItemFocused.count() < 2 or rowItemFocused[1] = 0
+            focusHomeSidebar()
             return true
         end if
     end if

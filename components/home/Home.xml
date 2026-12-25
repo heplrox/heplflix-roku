@@ -24,7 +24,7 @@
           text="Search Heplflix"
           height="72"
           width="710" />
-        <Rectangle width="430" height="72" color="#00000000" />
+        <Rectangle width="405" height="72" color="#00000000" />
         <IconButton
           id="settingsButton"
           padding="12"
@@ -54,7 +54,7 @@
       id="homeRows"
       showRowLabel="true"
       vertFocusAnimationStyle="fixedFocus"
-      rowFocusAnimationStyle="fixedFocusWrap"
+      rowFocusAnimationStyle="floatingFocus"
       itemComponentName="HomeItem"
       numRows="2"
       rowLabelOffset="[[0,20]]" />
@@ -68,5 +68,6 @@
     <field id="quickPlayNode" alias="homeRows.quickPlayNode" />
     <function name="refresh" />
     <function name="loadLibraries" />
+    <function name="focusHomeSidebar" />
   </interface>
 </component>

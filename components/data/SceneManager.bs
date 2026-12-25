@@ -156,8 +156,19 @@ sub updateBrowseNavigation(group)
     browseScreens = ["visuallibraryscene", "otherlibrary", "musiclibraryview", "audiobooklibraryview", "livetvlibraryview", "searchresults", "moviedetails", "tvseriesdetails", "tvseasondetails", "playlistview", "albumview", "artistview"]
     showNavigation = isValid(group) and inArray(browseScreens, LCase(group.subType()))
     m.browseNavigation.visible = showNavigation
-    m.content.translation = showNavigation ? [352, 128] : [0, 0]
-    m.content.scale = showNavigation ? [0.8, 0.8] : [1, 1]
+    ' Keep the browsing UI within a 5% horizontal and vertical TV safe area.
+    isHome = isValid(group) and group.isSubType("Home")
+    m.browseNavigation.translation = [96, 54]
+    m.browseNavigation.scale = [0.9, 0.9]
+    m.content.translation = [0, 0]
+    m.content.scale = [1, 1]
+    if showNavigation
+        m.content.translation = [413, 169]
+        m.content.scale = [0.72, 0.72]
+    else if isHome
+        m.content.translation = [96, 54]
+        m.content.scale = [0.9, 0.9]
+    end if
     m.overhang.translation = m.content.translation
     m.overhang.scale = m.content.scale
     if not showNavigation then return

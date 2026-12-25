@@ -63,7 +63,7 @@ sub updateSize()
     itemHeight = 330
 
     'Set width of Rows to cut off at edge of Safe Zone
-    m.top.itemSize = [1495, itemHeight]
+    m.top.itemSize = [1448, itemHeight]
 
     ' spacing between rows
     m.top.itemSpacing = [0, 105]
@@ -1249,6 +1249,12 @@ end sub
 function onKeyEvent(key as string, press as boolean) as boolean
     if press
         cancelFavoriteFocusForNavigation(key)
+
+        focused = m.top.rowItemFocused
+        if key = KeyCode.BACK or (key = KeyCode.LEFT and (focused.count() < 2 or focused[1] = 0))
+            m.top.getParent().callFunc("focusHomeSidebar")
+            return true
+        end if
 
         if isStringEqual(key, KeyCode.PLAY)
             itemToPlay = m.top.content.getChild(m.top.rowItemFocused[0]).getChild(m.top.rowItemFocused[1])
