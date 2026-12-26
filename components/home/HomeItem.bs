@@ -108,9 +108,6 @@ sub itemContentChanged()
     m.itemPoster.width = itemData.imageWidth
     m.top.findNode("libraryTitle").visible = false
     m.itemText.visible = true
-    m.top.findNode("focusAccent").width = itemData.imageWidth
-    m.top.findNode("focusAccent").visible = m.top.itemHasFocus
-    m.top.findNode("focusAccent").color = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
     m.itemPoster.loadDisplayMode = "scaleToZoom"
 
     m.showProgressBarAnimation.control = AnimationControl.STOP
@@ -503,7 +500,6 @@ end sub
 '
 ' Enable title scrolling based on item Focus
 sub focusChanged()
-    m.top.findNode("focusAccent").visible = m.top.itemHasFocus
     m.itemText.repeatCount = m.top.itemHasFocus ? - 1 : 0
     m.itemTextExtra.repeatCount = m.top.itemHasFocus ? - 1 : 0
 end sub

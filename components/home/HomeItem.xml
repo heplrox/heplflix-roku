@@ -8,7 +8,6 @@
     </Poster>
 
     <Label id="libraryTitle" visible="false" translation="[24,70]" width="205" height="130" wrap="true" maxLines="3" color="#FFFFFF" font="font:MediumBoldSystemFont" />
-    <Rectangle id="focusAccent" visible="false" width="464" height="4" translation="[0,261]" color="#A855F7" />
 
     <Rectangle id="progressBackground" visible="false" width="464" height="8" translation="[0,253]">
       <Rectangle id="progress" width="0" height="8" />
