@@ -4,12 +4,15 @@
     "source/**/*.*",
     "components/**/*.*",
     "images/**/*.*",
-    "locale/**/*.*",
+    "!images/channel-poster_fhd.png",
+    "!images/channel-poster_hd.png",
+    "!images/channel-poster_sd.png",
+    "locale/{de_DE,en_GB,en_US,es_ES,fr_CA,it_IT,pt_BR}/**/*.*",
     "settings/*.*"
   ],
   "plugins": ["@rokucommunity/bslint"],
   "diagnosticFilters": ["node_modules/**/*", "**/roku_modules/**/*"],
-  "sourceMap": true,
+  "sourceMap": false,
   "autoImportComponentScript": true,
   "stagingDir": "build/staging",
   "retainStagingDir": true

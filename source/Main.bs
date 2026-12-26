@@ -100,6 +100,11 @@ sub Main (args as dynamic) as void
     device.EnableAudioGuideChangedEvent(true)
     device.EnableLowGeneralMemoryEvent(true)
     device.EnableCodecCapChangedEvent(true)
+    memoryMonitor = CreateObject("roAppMemoryMonitor")
+    if isValid(memoryMonitor)
+        memoryMonitor.SetMessagePort(m.port)
+        memoryMonitor.EnableMemoryWarningEvent(true)
+    end if
 
     ' Check if we were sent content to play with the startup command (Deep Link)
     onDeepLinkingEvent(args)
@@ -204,7 +209,10 @@ sub Main (args as dynamic) as void
             end if
         else if isNodeEvent(msg, "state")
             onStateEvent(msg)
+        else if type(msg) = "roAppMemoryNotificationEvent"
+            logMemoryPressure(memoryMonitor)
         else if type(msg) = "roDeviceInfoEvent"
+            if isValid(msg.GetInfo().generalMemoryLevel) then logMemoryPressure(memoryMonitor)
             onRoDeviceInfoEvent(msg)
         else if type(msg) = "roInputEvent"
             if msg.IsInput()
@@ -220,6 +228,13 @@ sub Main (args as dynamic) as void
             print msg
         end if
     end while
+end sub
+
+sub logMemoryPressure(monitor as object)
+    if not isValid(monitor) then return
+    limits = monitor.GetChannelMemoryLimit()
+    if not isValid(limits) then return
+    print "App memory: "; monitor.GetMemoryLimitPercent(); "% used, "; monitor.GetChannelAvailableMemory(); " KB available, "; limits.maxForegroundMemory; " KB foreground limit"
 end sub
 
 sub downloadFallbackFont()

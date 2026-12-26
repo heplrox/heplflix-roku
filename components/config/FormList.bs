@@ -78,7 +78,14 @@ sub formListShowDialog(configField)
     dialog.palette = m.greenPalette
 
     if configField.type = "password"
+        dialog.keyboardDomain = "password"
         dialog.textEditBox.secureMode = true
+    else if configField.type = "email"
+        dialog.keyboardDomain = "email"
+    else if configField.type = "pin"
+        dialog.keyboardDomain = "numeric"
+    else
+        dialog.keyboardDomain = "alphanumeric"
     end if
 
     if configField.value <> ""

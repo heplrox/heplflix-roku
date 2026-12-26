@@ -3,7 +3,8 @@
 title=Heplflix
 major_version=0
 minor_version=2
-build_version=8
+build_version=9
+rsg_version=1.3
 
 ### Main Menu Icons / Channel Poster Artwork
 
@@ -13,9 +14,9 @@ mm_icon_focus_sd=pkg:/images/channel-poster_sd_dev.png
 
 ### Splash Screen + Loading Screen Artwork
 
-splash_screen_fhd=pkg:/images/splash-screen_fhd.png
-splash_screen_hd=pkg:/images/splash-screen_hd.png
-splash_screen_sd=pkg:/images/splash-screen_sd.png
+splash_screen_fhd=pkg:/images/splash-screen_fhd.jpg
+splash_screen_hd=pkg:/images/splash-screen_hd.jpg
+splash_screen_sd=pkg:/images/splash-screen_sd.jpg
 
 splash_min_time=1000
 
